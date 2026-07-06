@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>TripSplit — Trip Expense Accounting</title>
+<meta name="theme-color" content="#146e5a">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TripSplit">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  :root{
+    --bg:#f2f3f5; --card:#ffffff; --ink:#111418; --sub:#6b7280; --line:#e5e7eb;
+    --brand:#146e5a; --brand-d:#0f5546; --accent:#ffb703; --red:#d1495b; --green:#1b998b;
+    --pay:#d1495b; --recv:#1b8a5a; --radius:16px;
+    --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:16px; line-height:1.45;
+    padding-bottom:calc(84px + var(--safe-b));
+  }
+  .app{max-width:640px;margin:0 auto;min-height:100vh}
+  /* Header */
+  header.top{
+    position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;
+    padding:calc(12px + var(--safe-t)) 16px 12px;display:flex;align-items:center;gap:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08)
+  }
+  header.top h1{font-size:18px;margin:0;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .sub{font-size:12px;opacity:.85;font-weight:400}
+  .iconbtn{background:rgba(255,255,255,.16);border:none;color:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .iconbtn:active{transform:scale(.94)}
+  main{padding:14px}
+  /* Cards */
+  .card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .trip-card{cursor:pointer;position:relative;overflow:hidden}
+  .trip-card:active{transform:scale(.99)}
+  .trip-card .title{font-size:18px;font-weight:700;margin-bottom:2px}
+  .trip-card .meta{font-size:13px;color:var(--sub)}
+  .trip-card .badge{position:absolute;top:14px;right:14px;background:#eef6f3;color:var(--brand);font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px}
+  .empty{text-align:center;color:var(--sub);padding:40px 20px}
+  .empty .big{font-size:44px;margin-bottom:8px}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;width:100%}
+  .btn:active{transform:scale(.98)}
+  .btn.sec{background:#eef1f4;color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+  .btn.danger{background:#fdecef;color:var(--red)}
+  .btn.sm{width:auto;padding:8px 12px;font-size:13px;border-radius:10px}
+  .row{display:flex;gap:8px}
+  .row>*{flex:1}
+  /* Forms */
+  label.fld{display:block;margin-bottom:12px}
+  label.fld .lb{font-size:13px;color:var(--sub);margin-bottom:5px;display:block;font-weight:600}
+  input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff;font-family:inherit;color:var(--ink)}
+  input:focus,select,textarea:focus{outline:none;border-color:var(--brand)}
+  textarea{min-height:60px;resize:vertical}
+  .fabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:linear-gradient(to top,var(--bg) 62%,transparent);padding:12px 14px calc(12px + var(--safe-b));max-width:640px;margin:0 auto}
+  /* Segmented */
+  .seg{display:flex;background:#e9ebef;border-radius:12px;padding:3px;margin-bottom:14px;overflow-x:auto}
+  .seg button{flex:1;border:none;background:transparent;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
+  .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  /* list items */
+  .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none}
+  .item .emoji{width:40px;height:40px;border-radius:12px;background:#f0f2f4;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .item .grow{flex:1;min-width:0}
+  .item .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .s{font-size:12px;color:var(--sub)}
+  .item .amt{font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#eef1f4;color:var(--sub);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{padding:8px 12px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-size:13px;cursor:pointer;user-select:none}
+  .chip.on{border-color:var(--brand);background:#eef6f3;color:var(--brand);font-weight:600}
+  .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .catgrid .cat{border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;cursor:pointer;background:#fff}
+  .catgrid .cat .e{font-size:22px;display:block;margin-bottom:2px}
+  .catgrid .cat.on{border-color:var(--brand);background:#eef6f3;color:var(--brand);font-weight:600}
+  .splitrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .splitrow:last-child{border:none}
+  .splitrow .nm{flex:1;font-weight:600;font-size:14px}
+  .splitrow input{width:92px;text-align:right}
+  .settle-row{display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border-radius:12px;margin-bottom:8px;border:1px solid var(--line)}
+  .settle-row .from{font-weight:700}
+  .settle-row .arrow{color:var(--brand);font-size:18px}
+  .settle-row .to{font-weight:700}
+  .settle-row .amt{margin-left:auto;font-weight:800;color:var(--brand)}
+  .bal{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .bal:last-child{border:none}
+  .bal .pay{color:var(--pay);font-weight:700}
+  .bal .recv{color:var(--recv);font-weight:700}
+  .hint{font-size:12px;color:var(--sub);margin-top:-4px;margin-bottom:10px}
+  .total-hero{text-align:center;padding:8px 0 4px}
+  .total-hero .n{font-size:30px;font-weight:800;color:var(--brand)}
+  .total-hero .l{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
+  .del-x{background:none;border:none;color:var(--red);font-size:20px;cursor:pointer;padding:4px 6px}
+  .addlink{color:var(--brand);font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;padding:8px 0}
+  dialog{border:none;border-radius:18px;padding:0;width:calc(100% - 40px);max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  dialog::backdrop{background:rgba(0,0,0,.4)}
+  .dlg-in{padding:20px}
+  .toast{position:fixed;bottom:calc(90px + var(--safe-b));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%}
+  .toast.show{opacity:.95}
+  .muted{color:var(--sub);font-size:13px}
+  .flexbtwn{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="iconbtn" id="backBtn" style="display:none">‹</button>
+    <h1 id="hTitle">TripSplit</h1>
+    <button class="iconbtn" id="hAction" style="display:none">＋</button>
+  </header>
+  <main id="view"></main>
+</div>
+<div class="fabbar" id="fabbar" style="display:none"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   TripSplit — local-first PWA for trip expense accounting
+   Data lives on-device (localStorage). No server required.
+   ============================================================ */
+"use strict";
+const KEY="tripsplit.v1";
+const CATS=[
+  ["Food","🍽"],["Drinks","☕️"],["Lodging","🏨"],["Transport","🚕"],
+  ["Fuel","⛽️"],["Tickets","🎟"],["Groceries","🛒"],["Shopping","🛍"],
+  ["Activities","🎉"],["Health","💊"],["Fees","🏦"],["Other","📌"]
+];
+const CATMAP=Object.fromEntries(CATS);
+const CURRENCIES=["VND","USD","EUR","GBP","JPY","THB","SGD","AUD","CNY","KRW","MYR","IDR","HKD","INR","CAD","CHF"];
+
+/* ---------- storage ---------- */
+let DB=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{trips:{}}}catch(e){return {trips:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+/* ---------- helpers ---------- */
+function round(n){return Math.round((+n+Number.EPSILON)*100)/100}
+function fmt(n,cur){
+  n=round(n);
+  const noDec=["VND","JPY","KRW","IDR"].includes(cur);
+  const s=n.toLocaleString(undefined,{minimumFractionDigits:noDec?0:2,maximumFractionDigits:noDec?0:2});
+  return (cur?cur+" ":"")+s;
+}
+function rateOf(trip,code){
+  if(code===trip.baseCurrency)return 1;
+  const c=(trip.currencies||[]).find(x=>x.code===code);
+  return c?(+c.rate||0):1;
+}
+function baseAmt(trip,e){return (+e.amount||0)*rateOf(trip,e.currency)}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function nameOf(trip,pid){if(pid==="fund")return "Common Fund";const p=trip.participants.find(x=>x.id===pid);return p?p.name:"?"}
+function tripTotal(trip){return trip.expenses.reduce((s,e)=>s+baseAmt(trip,e),0)}
+
+/* ---------- settlement engine ---------- */
+function computeSettlement(trip){
+  const P=trip.participants;
+  const paid={},share={},fundCredit={},contribBy={};
+  P.forEach(p=>{paid[p.id]=0;share[p.id]=0;fundCredit[p.id]=0;contribBy[p.id]=0});
+  let total=0,fundPaid=0;
+  trip.expenses.forEach(e=>{
+    const b=baseAmt(trip,e);total+=b;
+    if(e.payerId==="fund")fundPaid+=b;else if(paid[e.payerId]!=null)paid[e.payerId]+=b;
+    const alloc=allocation(trip,e);
+    Object.keys(alloc).forEach(pid=>{if(share[pid]!=null)share[pid]+=alloc[pid]});
+  });
+  (trip.contributions||[]).forEach(c=>{if(contribBy[c.participantId]!=null)contribBy[c.participantId]+=(+c.amount||0)});
+  const sumC=Object.values(contribBy).reduce((s,v)=>s+v,0);
+  P.forEach(p=>{fundCredit[p.id]=sumC>0?contribBy[p.id]/sumC*fundPaid:0});
+  const balance={};
+  P.forEach(p=>{balance[p.id]=paid[p.id]+fundCredit[p.id]-share[p.id]});
+  // greedy minimal transfers
+  const creditors=[],debtors=[];
+  P.forEach(p=>{const b=round(balance[p.id]);if(b>0.005)creditors.push({id:p.id,amt:b});else if(b<-0.005)debtors.push({id:p.id,amt:-b})});
+  creditors.sort((a,b)=>b.amt-a.amt);debtors.sort((a,b)=>b.amt-a.amt);
+  const transfers=[];let i=0,j=0;
+  while(i<debtors.length&&j<creditors.length){
+    const pay=Math.min(debtors[i].amt,creditors[j].amt);
+    transfers.push({from:debtors[i].id,to:creditors[j].id,amt:round(pay)});
+    debtors[i].amt-=pay;creditors[j].amt-=pay;
+    if(debtors[i].amt<0.005)i++;if(creditors[j].amt<0.005)j++;
+  }
+  const leftoverFund=sumC-fundPaid;
+  const refund={};P.forEach(p=>refund[p.id]=sumC>0?contribBy[p.id]/sumC*Math.max(0,leftoverFund):0);
+  return {paid,share,fundCredit,balance,transfers,total,fundPaid,sumC,contribBy,leftoverFund,refund};
+}
+function allocation(trip,e){
+  const base=baseAmt(trip,e);const res={};
+  const P=trip.participants.map(p=>p.id);
+  const m=e.split&&e.split.method||"equal";
+  if(m==="equal"){
+    let among=(e.split&&e.split.among&&e.split.among.length)?e.split.among:P;
+    among=among.filter(pid=>P.includes(pid));
+    if(!among.length)among=P;
+    const per=base/among.length;among.forEach(pid=>res[pid]=(res[pid]||0)+per);
+  }else if(m==="weight"){
+    const w=(e.split&&e.split.weights)||{};let sum=0;
+    P.forEach(pid=>{sum+=(+w[pid]||0)});
+    if(sum<=0){const per=base/P.length;P.forEach(pid=>res[pid]=per);}
+    else P.forEach(pid=>{res[pid]=base*(+w[pid]||0)/sum});
+  }else{ // exact (entered in expense currency)
+    const ex=(e.split&&e.split.exact)||{};const r=rateOf(trip,e.currency);
+    P.forEach(pid=>{res[pid]=(+ex[pid]||0)*r});
+  }
+  return res;
+}
+
+/* ---------- router / state ---------- */
+let S={screen:"home",tripId:null,tab:"expenses",editExpense:null};
+function go(screen,opts={}){S=Object.assign(S,{screen},opts);render();window.scrollTo(0,0)}
+function curTrip(){return DB.trips[S.tripId]}
+
+/* ---------- UI chrome ---------- */
+function setHeader(title,sub,{back=false,action=null}={}){
+  document.getElementById("hTitle").innerHTML=esc(title)+(sub?` <span class="sub">${esc(sub)}</span>`:"");
+  const b=document.getElementById("backBtn");b.style.display=back?"flex":"none";
+  const a=document.getElementById("hAction");
+  if(action){a.style.display="flex";a.textContent=action.icon;a.onclick=action.fn;}else a.style.display="none";
+}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+document.getElementById("backBtn").onclick=()=>{if(S.screen==="trip")go("home");else if(S.tripId)go("trip");else go("home")};
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+function render(){
+  const v=document.getElementById("view");const fab=document.getElementById("fabbar");fab.style.display="none";fab.innerHTML="";
+  if(S.screen==="home")return renderHome(v,fab);
+  const trip=curTrip();
+  if(!trip){go("home");return}
+  if(S.screen==="tripEdit")return renderTripEdit(v,fab,trip);
+  if(S.screen==="expenseEdit")return renderExpenseEdit(v,fab,trip);
+  if(S.screen==="report")return renderReport(v,fab,trip);
+  return renderTrip(v,fab,trip);
+}
+
+/* ---- HOME ---- */
+function renderHome(v,fab){
+  setHeader("TripSplit",null,{action:{icon:"＋",fn:()=>newTrip()}});
+  const trips=Object.values(DB.trips).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  let html="";
+  if(!trips.length){
+    html=`<div class="empty"><div class="big">🧳</div><b>No trips yet</b><div class="muted" style="margin:8px 0 18px">Create a trip to start tracking who paid what.</div></div>`;
+  }else{
+    html=trips.map(t=>{
+      const tot=tripTotal(t);
+      return `<div class="card trip-card" onclick="go('trip',{tripId:'${t.id}',tab:'expenses'})">
+        <div class="badge">${esc(t.baseCurrency)}</div>
+        <div class="title">${esc(t.name||"Untitled trip")}</div>
+        <div class="meta">${esc(t.place||"")}${t.place&&t.startDate?" · ":""}${dateRange(t)}</div>
+        <div class="meta" style="margin-top:6px">${t.participants.length} people · ${t.expenses.length} entries · Total ${fmt(tot,t.baseCurrency)}</div>
+      </div>`;
+    }).join("");
+  }
+  v.innerHTML=`<div class="row" style="margin-bottom:12px">
+      <button class="btn" onclick="newTrip()">＋ New Trip</button>
+      <button class="btn sec" onclick="importBackup()">⤵︎ Import</button>
+    </div>${html}
+    <div style="text-align:center;margin-top:16px" class="muted">Data is saved on this device. Use a trip's Report tab to export or back up.</div>`;
+}
+function dateRange(t){
+  if(!t.startDate)return "";
+  const s=fmtDate(t.startDate);const e=t.endDate?fmtDate(t.endDate):"";
+  return e&&e!==s?`${s} – ${e}`:s;
+}
+function fmtDate(d){if(!d)return "";const x=new Date(d+"T00:00");return x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
+
+function newTrip(){
+  const id=uid();
+  DB.trips[id]={id,name:"",place:"",startDate:new Date().toISOString().slice(0,10),endDate:"",
+    baseCurrency:"VND",currencies:[],participants:[],contributions:[],expenses:[],createdAt:Date.now()};
+  save();go("tripEdit",{tripId:id});
+}
+
+/* ---- TRIP EDIT (details, people, currencies) ---- */
+function renderTripEdit(v,fab,trip){
+  setHeader("Trip Details",null,{back:true});
+  v.innerHTML=`
+  <div class="card">
+    <h2>Trip</h2>
+    <label class="fld"><span class="lb">Trip name</span><input id="t_name" value="${esc(trip.name)}" placeholder="e.g. Da Nang 2026"></label>
+    <label class="fld"><span class="lb">Place</span><input id="t_place" value="${esc(trip.place)}" placeholder="e.g. Da Nang, Vietnam"></label>
+    <div class="row">
+      <label class="fld"><span class="lb">Start date</span><input id="t_start" type="date" value="${esc(trip.startDate)}"></label>
+      <label class="fld"><span class="lb">End date</span><input id="t_end" type="date" value="${esc(trip.endDate)}"></label>
+    </div>
+    <label class="fld"><span class="lb">Base currency (settlement currency)</span>
+      <select id="t_base">${CURRENCIES.map(c=>`<option ${c===trip.baseCurrency?"selected":""}>${c}</option>`).join("")}</select>
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="flexbtwn"><h2 style="margin:0">People</h2></div>
+    <div id="peopleList"></div>
+    <button class="addlink" onclick="addPerson()">＋ Add person</button>
+  </div>
+
+  <div class="card">
+    <div class="flexbtwn"><h2 style="margin:0">Other currencies &amp; rates</h2></div>
+    <p class="hint">Add any currency you'll spend in besides <b>${esc(trip.baseCurrency)}</b>. Rate = value of 1 unit in ${esc(trip.baseCurrency)}.</p>
+    <div id="curList"></div>
+    <button class="addlink" onclick="addCurrency()">＋ Add currency</button>
+  </div>`;
+  drawPeople(trip);drawCurrencies(trip);
+  // persist base-currency change live (affects labels)
+  document.getElementById("t_base").onchange=e=>{commitTripFields(trip);renderTripEdit(v,fab,trip)};
+  fab.style.display="block";
+  fab.innerHTML=`<button class="btn" onclick="saveTripEdit()">Done</button>`;
+}
+function commitTripFields(trip){
+  trip.name=val("t_name");trip.place=val("t_place");trip.startDate=val("t_start");
+  trip.endDate=val("t_end");trip.baseCurrency=val("t_base");
+  save();
+}
+function val(id){const el=document.getElementById(id);return el?el.value.trim():""}
+function drawPeople(trip){
+  const el=document.getElementById("peopleList");
+  el.innerHTML=trip.participants.map(p=>`<div class="splitrow">
+    <input value="${esc(p.name)}" oninput="renamePerson('${p.id}',this.value)" placeholder="Name" style="flex:1;width:auto;text-align:left">
+    <button class="del-x" onclick="removePerson('${p.id}')">✕</button></div>`).join("")||`<div class="muted">No one added yet.</div>`;
+}
+function addPerson(){commitTripFields(curTrip());curTrip().participants.push({id:uid(),name:""});save();drawPeople(curTrip())}
+function renamePerson(id,name){const p=curTrip().participants.find(x=>x.id===id);if(p){p.name=name;save()}}
+function removePerson(id){
+  const t=curTrip();
+  if(t.expenses.some(e=>e.payerId===id)){if(!confirm("This person paid some expenses. Remove anyway?"))return}
+  t.participants=t.participants.filter(p=>p.id!==id);
+  t.contributions=t.contributions.filter(c=>c.participantId!==id);
+  save();drawPeople(t);
+}
+function drawCurrencies(trip){
+  const el=document.getElementById("curList");
+  el.innerHTML=(trip.currencies||[]).map((c,i)=>`<div class="splitrow">
+    <select onchange="curSet(${i},'code',this.value)" style="flex:1;width:auto">${CURRENCIES.filter(x=>x!==trip.baseCurrency).map(x=>`<option ${x===c.code?"selected":""}>${x}</option>`).join("")}</select>
+    <input type="number" inputmode="decimal" value="${esc(c.rate)}" oninput="curSet(${i},'rate',this.value)" placeholder="rate" style="width:110px">
+    <button class="del-x" onclick="curDel(${i})">✕</button></div>`).join("")||`<div class="muted">Only ${esc(trip.baseCurrency)} so far.</div>`;
+}
+function addCurrency(){commitTripFields(curTrip());const t=curTrip();const opt=CURRENCIES.find(x=>x!==t.baseCurrency&&!t.currencies.some(c=>c.code===x));t.currencies.push({code:opt||"USD",rate:1});save();drawCurrencies(t)}
+function curSet(i,k,val){curTrip().currencies[i][k]=k==="rate"?val:val;save()}
+function curDel(i){curTrip().currencies.splice(i,1);save();drawCurrencies(curTrip())}
+function saveTripEdit(){
+  commitTripFields(curTrip());
+  const t=curTrip();
+  if(!t.name){toast("Please name the trip");return}
+  if(t.participants.filter(p=>p.name.trim()).length<1){toast("Add at least one person");return}
+  t.participants=t.participants.filter(p=>p.name.trim());
+  save();go("trip",{tab:"expenses"});
+}
+
+/* ---- TRIP (tabs) ---- */
+function renderTrip(v,fab,trip){
+  setHeader(trip.name||"Trip",trip.baseCurrency,{back:true,action:{icon:"✎",fn:()=>go("tripEdit")}});
+  const tabs=[["expenses","Expenses"],["fund","People & Fund"],["report","Report"]];
+  const seg=`<div class="seg">${tabs.map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="go('trip',{tab:'${t[0]}'})">${t[1]}</button>`).join("")}</div>`;
+  let body="";
+  if(S.tab==="expenses")body=tabExpenses(trip);
+  else if(S.tab==="fund")body=tabFund(trip);
+  else if(S.tab==="report"){go("report");return}
+  v.innerHTML=seg+body;
+  if(S.tab==="expenses"){fab.style.display="block";fab.innerHTML=`<button class="btn" onclick="newExpense()">＋ Add Expense</button>`}
+}
+
+function tabExpenses(trip){
+  const tot=tripTotal(trip);
+  const list=[...trip.expenses].sort((a,b)=>(b.ts||"").localeCompare(a.ts||""));
+  const items=list.map(e=>{
+    const emoji=CATMAP[e.category]||"📌";
+    const when=e.ts?new Date(e.ts).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+    const inBase=e.currency!==trip.baseCurrency?` · ${fmt(baseAmt(trip,e),trip.baseCurrency)}`:"";
+    return `<div class="item" onclick="editExpense('${e.id}')">
+      <div class="emoji">${emoji}</div>
+      <div class="grow"><div class="t">${esc(e.desc||e.category)}</div>
+        <div class="s">${esc(nameOf(trip,e.payerId))} paid · ${esc(when)} · <span class="pill">${splitLabel(e)}</span></div></div>
+      <div class="amt">${fmt(e.amount,e.currency)}<div class="s" style="font-weight:400">${inBase}</div></div>
+    </div>`;
+  }).join("");
+  return `<div class="card"><div class="total-hero"><div class="l">Total spent</div><div class="n">${fmt(tot,trip.baseCurrency)}</div></div></div>
+    <div class="card">${items||`<div class="muted" style="text-align:center;padding:20px">No expenses yet. Tap “Add Expense”.</div>`}</div>`;
+}
+function splitLabel(e){const m=e.split&&e.split.method;return m==="weight"?"ratio":m==="exact"?"exact":"equal"}
+
+function tabFund(trip){
+  const st=computeSettlement(trip);
+  const people=trip.participants.map(p=>{
+    const c=st.contribBy[p.id]||0;
+    return `<div class="splitrow">
+      <span class="nm">${esc(p.name)}</span>
+      <input type="number" inputmode="decimal" value="${c||""}" placeholder="0" oninput="setContribution('${p.id}',this.value)">
+    </div>`;
+  }).join("");
+  return `<div class="card">
+    <h2>Common fund contributions</h2>
+    <p class="hint">Money each person pre-paid into the shared kitty (in ${esc(trip.baseCurrency)}). Expenses can be paid “from Common Fund”. Any unused fund is returned to contributors in the settlement.</p>
+    ${people}
+    <div class="bal" style="margin-top:10px"><span>Total fund</span><b>${fmt(st.sumC,trip.baseCurrency)}</b></div>
+    <div class="bal"><span>Spent from fund</span><b>${fmt(st.fundPaid,trip.baseCurrency)}</b></div>
+    <div class="bal"><span>Fund remaining</span><b>${fmt(st.leftoverFund,trip.baseCurrency)}</b></div>
+  </div>
+  <div class="card"><h2>People</h2>
+    ${trip.participants.map(p=>`<div class="item"><div class="emoji">👤</div><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">Paid ${fmt(st.paid[p.id]||0,trip.baseCurrency)} · Share ${fmt(st.share[p.id]||0,trip.baseCurrency)}</div></div></div>`).join("")}
+    <button class="addlink" onclick="go('tripEdit')">✎ Edit people</button>
+  </div>`;
+}
+function setContribution(pid,v){
+  const t=curTrip();let c=t.contributions.find(x=>x.participantId===pid);
+  const amt=+v||0;
+  if(!c){c={id:uid(),participantId:pid,amount:amt};t.contributions.push(c)}else c.amount=amt;
+  save();
+}
+
+/* ---- EXPENSE EDIT ---- */
+function newExpense(){
+  const t=curTrip();
+  const e={id:uid(),desc:"",category:"Food",payerId:(t.participants[0]||{}).id,
+    amount:"",currency:t.baseCurrency,ts:new Date().toISOString(),
+    split:{method:"equal",among:t.participants.map(p=>p.id),weights:{},exact:{}}};
+  S.editExpense=e;S.isNew=true;go("expenseEdit");
+}
+function editExpense(id){const e=curTrip().expenses.find(x=>x.id===id);if(!e)return;S.editExpense=JSON.parse(JSON.stringify(e));S.isNew=false;go("expenseEdit")}
+
+function renderExpenseEdit(v,fab,trip){
+  const e=S.editExpense;
+  setHeader(S.isNew?"Add Expense":"Edit Expense",null,{back:true});
+  const curOpts=[trip.baseCurrency,...(trip.currencies||[]).map(c=>c.code)];
+  const dtLocal=toLocalInput(e.ts);
+  v.innerHTML=`
+  <div class="card">
+    <label class="fld"><span class="lb">Category</span></label>
+    <div class="catgrid" id="catGrid">${CATS.map(c=>`<div class="cat ${e.category===c[0]?"on":""}" onclick="pickCat('${c[0]}')"><span class="e">${c[1]}</span>${c[0]}</div>`).join("")}</div>
+  </div>
+  <div class="card">
+    <label class="fld"><span class="lb">Description (optional)</span><input id="e_desc" value="${esc(e.desc)}" placeholder="e.g. Seafood dinner"></label>
+    <div class="row">
+      <label class="fld" style="flex:2"><span class="lb">Amount</span><input id="e_amt" type="number" inputmode="decimal" value="${esc(e.amount)}" placeholder="0"></label>
+      <label class="fld"><span class="lb">Currency</span><select id="e_cur" onchange="expField('currency',this.value)">${curOpts.map(c=>`<option ${c===e.currency?"selected":""}>${c}</option>`).join("")}</select></label>
+    </div>
+    <label class="fld"><span class="lb">Paid by</span>
+      <select id="e_payer" onchange="expField('payerId',this.value)">
+        ${trip.participants.map(p=>`<option value="${p.id}" ${e.payerId===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}
+        <option value="fund" ${e.payerId==="fund"?"selected":""}>💰 Common Fund</option>
+      </select></label>
+    <label class="fld"><span class="lb">Date &amp; time</span><input id="e_ts" type="datetime-local" value="${dtLocal}" onchange="expField('ts',new Date(this.value).toISOString())"></label>
+  </div>
+  <div class="card">
+    <h2>Split between</h2>
+    <div class="seg" style="margin-bottom:12px">
+      ${["equal","weight","exact"].map(m=>`<button class="${e.split.method===m?"on":""}" onclick="setSplitMethod('${m}')">${m==="equal"?"Equal":m==="weight"?"Ratio":"Exact"}</button>`).join("")}
+    </div>
+    <p class="hint" id="splitHint">${splitHint(e.split.method)}</p>
+    <div id="splitArea"></div>
+  </div>`;
+  drawSplit(trip,e);
+  fab.style.display="block";
+  fab.innerHTML=`<div class="row">${S.isNew?"":'<button class="btn danger" onclick="deleteExpense()">Delete</button>'}<button class="btn" onclick="saveExpense()">Save</button></div>`;
+}
+function splitHint(m){return m==="equal"?"Tap to include/exclude people. Cost is divided equally among those selected.":m==="weight"?"Enter a weight (share) per person. e.g. A=2, B=0, C=1 → A covers B's part, C pays own.":"Enter the exact amount each person owes (in the expense currency). Should add up to the total."}
+function pickCat(c){S.editExpense.category=c;document.querySelectorAll("#catGrid .cat").forEach(el=>el.classList.toggle("on",el.textContent.includes(c)))}
+function expField(k,v){S.editExpense[k]=v;if(k==="currency"||k==="payerId"){}}
+function setSplitMethod(m){
+  const e=S.editExpense;e.split.method=m;
+  if(m==="equal"&&(!e.split.among||!e.split.among.length))e.split.among=curTrip().participants.map(p=>p.id);
+  document.getElementById("splitHint").textContent=splitHint(m);
+  document.querySelectorAll('.card .seg button').forEach(b=>{});
+  renderExpenseEdit(document.getElementById("view"),document.getElementById("fabbar"),curTrip());
+}
+function drawSplit(trip,e){
+  const area=document.getElementById("splitArea");const m=e.split.method;
+  if(m==="equal"){
+    area.innerHTML=`<div class="chips">${trip.participants.map(p=>`<div class="chip ${(e.split.among||[]).includes(p.id)?"on":""}" onclick="toggleAmong('${p.id}')">${esc(p.name)}</div>`).join("")}</div>`;
+  }else if(m==="weight"){
+    area.innerHTML=trip.participants.map(p=>`<div class="splitrow"><span class="nm">${esc(p.name)}</span>
+      <input type="number" inputmode="decimal" value="${e.split.weights[p.id]??1}" oninput="setWeight('${p.id}',this.value)" placeholder="0"></div>`).join("");
+  }else{
+    area.innerHTML=trip.participants.map(p=>`<div class="splitrow"><span class="nm">${esc(p.name)}</span>
+      <input type="number" inputmode="decimal" value="${e.split.exact[p.id]??""}" oninput="setExact('${p.id}',this.value)" placeholder="0"></div>`).join("")
+      +`<div class="bal" style="margin-top:8px"><span>Assigned / Total</span><b id="exactSum">—</b></div>`;
+    updateExactSum();
+  }
+}
+function toggleAmong(pid){const a=S.editExpense.split;a.among=a.among||[];if(a.among.includes(pid))a.among=a.among.filter(x=>x!==pid);else a.among.push(pid);drawSplit(curTrip(),S.editExpense)}
+function setWeight(pid,v){S.editExpense.split.weights[pid]=v}
+function setExact(pid,v){S.editExpense.split.exact[pid]=v;updateExactSum()}
+function updateExactSum(){
+  const e=S.editExpense;const el=document.getElementById("exactSum");if(!el)return;
+  let s=0;Object.values(e.split.exact).forEach(v=>s+=(+v||0));
+  const amt=+document.getElementById("e_amt").value||+e.amount||0;
+  el.textContent=`${fmt(s,e.currency)} / ${fmt(amt,e.currency)}`;
+  el.style.color=Math.abs(s-amt)<0.01?"var(--green)":"var(--red)";
+}
+function toLocalInput(iso){const d=iso?new Date(iso):new Date();const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}
+function saveExpense(){
+  const e=S.editExpense;const t=curTrip();
+  e.desc=val("e_desc");e.amount=+document.getElementById("e_amt").value||0;
+  e.category=e.category||"Other";
+  if(e.amount<=0){toast("Enter an amount");return}
+  if(!e.payerId){toast("Choose who paid");return}
+  if(e.split.method==="exact"){let s=0;Object.values(e.split.exact).forEach(v=>s+=(+v||0));if(Math.abs(s-e.amount)>0.01){if(!confirm("Exact amounts don't match the total. Save anyway?"))return}}
+  const idx=t.expenses.findIndex(x=>x.id===e.id);
+  if(idx>=0)t.expenses[idx]=e;else t.expenses.push(e);
+  save();S.editExpense=null;go("trip",{tab:"expenses"});toast("Saved");
+}
+function deleteExpense(){const t=curTrip();t.expenses=t.expenses.filter(x=>x.id!==S.editExpense.id);save();S.editExpense=null;go("trip",{tab:"expenses"})}
+
+/* ---- REPORT ---- */
+function renderReport(v,fab,trip){
+  setHeader("Report",trip.name,{back:true});
+  const st=computeSettlement(trip);
+  const settle=st.transfers.length?st.transfers.map(t=>`<div class="settle-row">
+      <span class="from">${esc(nameOf(trip,t.from))}</span><span class="arrow">→</span><span class="to">${esc(nameOf(trip,t.to))}</span>
+      <span class="amt">${fmt(t.amt,trip.baseCurrency)}</span></div>`).join(""):`<div class="muted" style="text-align:center;padding:16px">Everyone is settled up 🎉</div>`;
+  const balances=trip.participants.map(p=>{
+    const b=round(st.balance[p.id]);
+    const tag=b>0.005?`<span class="recv">receives ${fmt(b,trip.baseCurrency)}</span>`:b<-0.005?`<span class="pay">pays ${fmt(-b,trip.baseCurrency)}</span>`:`<span class="muted">even</span>`;
+    return `<div class="bal"><span>${esc(p.name)}</span>${tag}</div>`;
+  }).join("");
+  const catTotals={};trip.expenses.forEach(e=>{catTotals[e.category]=(catTotals[e.category]||0)+baseAmt(trip,e)});
+  const cats=Object.entries(catTotals).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="bal"><span>${CATMAP[c]||"📌"} ${esc(c)}</span><b>${fmt(n,trip.baseCurrency)}</b></div>`).join("");
+  const refundRows=st.leftoverFund>0.005?`<div class="card"><h2>Unused fund returned</h2>${trip.participants.filter(p=>st.refund[p.id]>0.005).map(p=>`<div class="bal"><span>${esc(p.name)}</span><b>${fmt(st.refund[p.id],trip.baseCurrency)}</b></div>`).join("")}</div>`:"";
+  v.innerHTML=`
+    <div class="card"><div class="total-hero"><div class="l">${esc(trip.place||trip.name)} · ${esc(dateRange(trip))}</div><div class="n">${fmt(st.total,trip.baseCurrency)}</div><div class="l">total · ${trip.participants.length} people</div></div></div>
+    <div class="card"><h2>Who pays whom (fewest transfers)</h2>${settle}</div>
+    <div class="card"><h2>Net balance per person</h2>${balances}</div>
+    <div class="card"><h2>By category</h2>${cats||'<div class="muted">No expenses.</div>'}</div>
+    ${refundRows}`;
+  fab.style.display="block";
+  fab.innerHTML=`<div class="row">
+      <button class="btn" onclick="shareReport()">↗︎ Share</button>
+      <button class="btn sec" onclick="exportCSV()">⤓ CSV</button>
+      <button class="btn sec" onclick="exportBackup()">💾 Backup</button>
+    </div>`;
+}
+
+/* ---- Report text / share / export ---- */
+function reportText(trip){
+  const st=computeSettlement(trip);const c=trip.baseCurrency;
+  let s=`🧾 ${trip.name} — Trip Expense Report\n`;
+  if(trip.place||trip.startDate)s+=`${trip.place}  ${dateRange(trip)}\n`;
+  s+=`Total: ${fmt(st.total,c)} · ${trip.participants.length} people\n`;
+  s+=`\n💸 SETTLE UP (fewest transfers):\n`;
+  if(st.transfers.length)st.transfers.forEach(t=>{s+=`• ${nameOf(trip,t.from)} → ${nameOf(trip,t.to)}: ${fmt(t.amt,c)}\n`});
+  else s+=`• Everyone is settled up.\n`;
+  s+=`\n⚖️ NET PER PERSON:\n`;
+  trip.participants.forEach(p=>{const b=round(st.balance[p.id]);s+=`• ${p.name}: paid ${fmt(st.paid[p.id]||0,c)}, share ${fmt(st.share[p.id]||0,c)} → ${b>0.005?"receives "+fmt(b,c):b<-0.005?"pays "+fmt(-b,c):"even"}\n`});
+  if(st.sumC>0){s+=`\n💰 Common fund: ${fmt(st.sumC,c)} (spent ${fmt(st.fundPaid,c)}, remaining ${fmt(st.leftoverFund,c)})\n`}
+  s+=`\nMade with TripSplit`;
+  return s;
+}
+async function shareReport(){
+  const trip=curTrip();const text=reportText(trip);
+  if(navigator.share){try{await navigator.share({title:trip.name+" — expenses",text});return}catch(e){}}
+  try{await navigator.clipboard.writeText(text);toast("Report copied to clipboard")}catch(e){alert(text)}
+}
+function exportCSV(){
+  const trip=curTrip();const c=trip.baseCurrency;
+  const rows=[["Date","Category","Description","Paid by","Amount","Currency","Amount ("+c+")","Split method"]];
+  [...trip.expenses].sort((a,b)=>(a.ts||"").localeCompare(b.ts||"")).forEach(e=>{
+    rows.push([e.ts?new Date(e.ts).toLocaleString():"",e.category,e.desc||"",nameOf(trip,e.payerId),e.amount,e.currency,round(baseAmt(trip,e)),(e.split&&e.split.method)||"equal"]);
+  });
+  rows.push([]);rows.push(["SETTLEMENT (in "+c+")"]);
+  const st=computeSettlement(trip);
+  st.transfers.forEach(t=>rows.push([nameOf(trip,t.from)+" pays "+nameOf(trip,t.to),"","","","","",round(t.amt)]));
+  rows.push([]);rows.push(["NET PER PERSON","paid","share","balance"]);
+  trip.participants.forEach(p=>rows.push([p.name,round(st.paid[p.id]||0),round(st.share[p.id]||0),round(st.balance[p.id]||0)]));
+  const csv=rows.map(r=>r.map(cell=>{const s=String(cell??"");return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(",")).join("\n");
+  downloadFile((trip.name||"trip").replace(/[^\w]+/g,"_")+"_expenses.csv","text/csv",csv);
+}
+function exportBackup(){
+  const trip=curTrip();
+  downloadFile((trip.name||"trip").replace(/[^\w]+/g,"_")+"_backup.json","application/json",JSON.stringify(trip,null,2));
+  toast("Backup saved");
+}
+function importBackup(){
+  const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const t=JSON.parse(r.result);if(!t.participants||!t.expenses)throw 0;t.id=uid();t.createdAt=Date.now();DB.trips[t.id]=t;save();toast("Trip imported");go("home")}catch(e){toast("Invalid backup file")}};
+    r.readAsText(f)};
+  inp.click();
+}
+function downloadFile(name,type,content){
+  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500);
+}
+
+/* ---------- boot ---------- */
+render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
