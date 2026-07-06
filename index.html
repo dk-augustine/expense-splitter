@@ -103,6 +103,14 @@
   .total-hero .l{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
   .del-x{background:none;border:none;color:var(--red);font-size:20px;cursor:pointer;padding:4px 6px}
   .addlink{color:var(--brand);font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;padding:8px 0}
+  .ticklist{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tick-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff}
+  .tick-row:last-child{border-bottom:none}
+  .tick-row:active{background:#f3f5f7}
+  .tick-row.on{background:#eef6f3}
+  .tick-row .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex-shrink:0}
+  .tick-row.on .ck{background:var(--brand);border-color:var(--brand)}
+  .tick-row .nm2{flex:1;font-weight:600;font-size:15px}
   dialog{border:none;border-radius:18px;padding:0;width:calc(100% - 40px);max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
   dialog::backdrop{background:rgba(0,0,0,.4)}
   .dlg-in{padding:20px}
@@ -311,7 +319,8 @@ function renderTripEdit(v,fab,trip){
     <p class="hint">Add any currency you'll spend in besides <b>${esc(trip.baseCurrency)}</b>. Rate = value of 1 unit in ${esc(trip.baseCurrency)}.</p>
     <div id="curList"></div>
     <button class="addlink" onclick="addCurrency()">＋ Add currency</button>
-  </div>`;
+  </div>
+  <div class="card"><button class="btn danger" onclick="deleteTrip()">🗑 Delete this trip</button></div>`;
   drawPeople(trip);drawCurrencies(trip);
   // persist base-currency change live (affects labels)
   document.getElementById("t_base").onchange=e=>{commitTripFields(trip);renderTripEdit(v,fab,trip)};
@@ -353,9 +362,13 @@ function saveTripEdit(){
   commitTripFields(curTrip());
   const t=curTrip();
   if(!t.name){toast("Please name the trip");return}
-  if(t.participants.filter(p=>p.name.trim()).length<1){toast("Add at least one person");return}
   t.participants=t.participants.filter(p=>p.name.trim());
-  save();go("trip",{tab:"expenses"});
+  save();go("trip",{tab:"fund"});
+}
+function deleteTrip(){
+  const t=curTrip();
+  if(!confirm(`Delete trip “${t.name||"Untitled"}” and all its entries? This cannot be undone.`))return;
+  delete DB.trips[S.tripId];save();S.tripId=null;go("home");toast("Trip deleted");
 }
 
 /* ---- TRIP (tabs) ---- */
@@ -391,24 +404,22 @@ function splitLabel(e){const m=e.split&&e.split.method;return m==="weight"?"rati
 
 function tabFund(trip){
   const st=computeSettlement(trip);
-  const people=trip.participants.map(p=>{
-    const c=st.contribBy[p.id]||0;
-    return `<div class="splitrow">
-      <span class="nm">${esc(p.name)}</span>
-      <input type="number" inputmode="decimal" value="${c||""}" placeholder="0" oninput="setContribution('${p.id}',this.value)">
-    </div>`;
-  }).join("");
+  const rows=trip.participants.map(p=>`<div class="splitrow">
+      <input value="${esc(p.name)}" placeholder="Name" oninput="renamePerson('${p.id}',this.value)" style="flex:1;width:auto;text-align:left">
+      <input type="number" inputmode="decimal" value="${st.contribBy[p.id]||""}" placeholder="fund 0" oninput="setContribution('${p.id}',this.value)" style="width:104px">
+      <button class="del-x" onclick="fundRemovePerson('${p.id}')">✕</button>
+    </div>`).join("")||`<div class="muted">No one yet — add everyone below.</div>`;
   return `<div class="card">
-    <h2>Common fund contributions</h2>
-    <p class="hint">Money each person pre-paid into the shared kitty (in ${esc(trip.baseCurrency)}). Expenses can be paid “from Common Fund”. Any unused fund is returned to contributors in the settlement.</p>
-    ${people}
+    <h2>Participants &amp; common fund</h2>
+    <p class="hint">Add everyone on the trip first. The right box is each person's pre-paid contribution to the shared kitty (in ${esc(trip.baseCurrency)}) — leave blank if none. When everyone is in, open the Expenses tab.</p>
+    ${rows}
+    <button class="addlink" onclick="fundAddPerson()">＋ Add person</button>
     <div class="bal" style="margin-top:10px"><span>Total fund</span><b>${fmt(st.sumC,trip.baseCurrency)}</b></div>
     <div class="bal"><span>Spent from fund</span><b>${fmt(st.fundPaid,trip.baseCurrency)}</b></div>
     <div class="bal"><span>Fund remaining</span><b>${fmt(st.leftoverFund,trip.baseCurrency)}</b></div>
   </div>
-  <div class="card"><h2>People</h2>
-    ${trip.participants.map(p=>`<div class="item"><div class="emoji">👤</div><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">Paid ${fmt(st.paid[p.id]||0,trip.baseCurrency)} · Share ${fmt(st.share[p.id]||0,trip.baseCurrency)}</div></div></div>`).join("")}
-    <button class="addlink" onclick="go('tripEdit')">✎ Edit people</button>
+  <div class="card"><h2>Summary</h2>
+    ${trip.participants.map(p=>`<div class="item"><div class="emoji">👤</div><div class="grow"><div class="t">${esc(p.name)||"—"}</div><div class="s">Paid ${fmt(st.paid[p.id]||0,trip.baseCurrency)} · Share ${fmt(st.share[p.id]||0,trip.baseCurrency)}</div></div></div>`).join("")||`<div class="muted">Add people to see the summary.</div>`}
   </div>`;
 }
 function setContribution(pid,v){
@@ -416,6 +427,14 @@ function setContribution(pid,v){
   const amt=+v||0;
   if(!c){c={id:uid(),participantId:pid,amount:amt};t.contributions.push(c)}else c.amount=amt;
   save();
+}
+function fundAddPerson(){const t=curTrip();t.participants.push({id:uid(),name:""});save();go("trip",{tab:"fund"})}
+function fundRemovePerson(pid){
+  const t=curTrip();
+  if(t.expenses.some(e=>e.payerId===pid)){if(!confirm("This person paid some expenses. Remove anyway?"))return}
+  t.participants=t.participants.filter(p=>p.id!==pid);
+  t.contributions=t.contributions.filter(c=>c.participantId!==pid);
+  save();go("trip",{tab:"fund"});
 }
 
 /* ---- EXPENSE EDIT ---- */
@@ -444,11 +463,8 @@ function renderExpenseEdit(v,fab,trip){
       <label class="fld" style="flex:2"><span class="lb">Amount</span><input id="e_amt" type="number" inputmode="decimal" value="${esc(e.amount)}" placeholder="0"></label>
       <label class="fld"><span class="lb">Currency</span><select id="e_cur" onchange="expField('currency',this.value)">${curOpts.map(c=>`<option ${c===e.currency?"selected":""}>${c}</option>`).join("")}</select></label>
     </div>
-    <label class="fld"><span class="lb">Paid by</span>
-      <select id="e_payer" onchange="expField('payerId',this.value)">
-        ${trip.participants.map(p=>`<option value="${p.id}" ${e.payerId===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}
-        <option value="fund" ${e.payerId==="fund"?"selected":""}>💰 Common Fund</option>
-      </select></label>
+    <div class="fld"><span class="lb">Paid by</span>
+      <div id="payerList">${payerListHTML(trip,e)}</div></div>
     <label class="fld"><span class="lb">Date &amp; time</span><input id="e_ts" type="datetime-local" value="${dtLocal}" onchange="expField('ts',new Date(this.value).toISOString())"></label>
   </div>
   <div class="card">
@@ -465,7 +481,14 @@ function renderExpenseEdit(v,fab,trip){
 }
 function splitHint(m){return m==="equal"?"Tap to include/exclude people. Cost is divided equally among those selected.":m==="weight"?"Enter a weight (share) per person. e.g. A=2, B=0, C=1 → A covers B's part, C pays own.":"Enter the exact amount each person owes (in the expense currency). Should add up to the total."}
 function pickCat(c){S.editExpense.category=c;document.querySelectorAll("#catGrid .cat").forEach(el=>el.classList.toggle("on",el.textContent.includes(c)))}
-function expField(k,v){S.editExpense[k]=v;if(k==="currency"||k==="payerId"){}}
+function expField(k,v){S.editExpense[k]=v}
+function tickRow(id,label,on){return `<div class="tick-row ${on?"on":""}" onclick="setPayer('${id}')"><div class="ck">${on?"✓":""}</div><div class="nm2">${label}</div></div>`}
+function payerListHTML(trip,e){
+  const rows=trip.participants.map(p=>tickRow(p.id,esc(p.name)||"—",e.payerId===p.id));
+  rows.push(tickRow("fund","💰 Common Fund",e.payerId==="fund"));
+  return `<div class="ticklist">${rows.join("")}</div>`;
+}
+function setPayer(pid){S.editExpense.payerId=pid;const el=document.getElementById("payerList");if(el)el.innerHTML=payerListHTML(curTrip(),S.editExpense)}
 function setSplitMethod(m){
   const e=S.editExpense;e.split.method=m;
   if(m==="equal"&&(!e.split.among||!e.split.among.length))e.split.among=curTrip().participants.map(p=>p.id);

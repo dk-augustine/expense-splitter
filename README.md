@@ -51,4 +51,4 @@ A service worker caches the app for offline use. When you change files, bump `CA
 - Settlement is verified to net to zero; shares always sum to the trip total.
 
 ---
-Built for Augustine • v01 • 2026-07-06 (fix: Report back button)
+Built for Augustine • v02 • 2026-07-06 (delete trip, add-people-first, tap-to-tick payer)
