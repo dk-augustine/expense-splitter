@@ -1,6 +1,6 @@
 /* TripSplit service worker — offline caching.
    Bump CACHE when files change so users get the update. */
-const CACHE = "tripsplit-v00";
+const CACHE = "tripsplit-v01";
 const ASSETS = [
   "./",
   "./index.html",

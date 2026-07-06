@@ -229,7 +229,7 @@ function setHeader(title,sub,{back=false,action=null}={}){
   if(action){a.style.display="flex";a.textContent=action.icon;a.onclick=action.fn;}else a.style.display="none";
 }
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
-document.getElementById("backBtn").onclick=()=>{if(S.screen==="trip")go("home");else if(S.tripId)go("trip");else go("home")};
+document.getElementById("backBtn").onclick=()=>{if(S.screen==="report")return go("trip",{tab:"expenses"});if(S.screen==="trip")return go("home");if(S.tripId)return go("trip",{tab:"expenses"});go("home")};
 
 /* ============================================================
    SCREENS
@@ -362,11 +362,10 @@ function saveTripEdit(){
 function renderTrip(v,fab,trip){
   setHeader(trip.name||"Trip",trip.baseCurrency,{back:true,action:{icon:"✎",fn:()=>go("tripEdit")}});
   const tabs=[["expenses","Expenses"],["fund","People & Fund"],["report","Report"]];
-  const seg=`<div class="seg">${tabs.map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="go('trip',{tab:'${t[0]}'})">${t[1]}</button>`).join("")}</div>`;
+  const seg=`<div class="seg">${tabs.map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="${t[0]==='report'?"go('report')":`go('trip',{tab:'${t[0]}'})`}">${t[1]}</button>`).join("")}</div>`;
   let body="";
-  if(S.tab==="expenses")body=tabExpenses(trip);
-  else if(S.tab==="fund")body=tabFund(trip);
-  else if(S.tab==="report"){go("report");return}
+  if(S.tab==="fund")body=tabFund(trip);
+  else body=tabExpenses(trip);
   v.innerHTML=seg+body;
   if(S.tab==="expenses"){fab.style.display="block";fab.innerHTML=`<button class="btn" onclick="newExpense()">＋ Add Expense</button>`}
 }
