@@ -1,6 +1,6 @@
 /* TripSplit service worker — offline caching.
    Bump CACHE when files change so users get the update. */
-const CACHE = "tripsplit-v02";
+const CACHE = "tripsplit-v03";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // Never cache cross-origin calls (e.g. live FX rates) — always go to network.
+  if (new URL(req.url).origin !== self.location.origin) return;
   const isHTML = req.mode === "navigate" || req.destination === "document";
   if (isHTML) {
     e.respondWith(

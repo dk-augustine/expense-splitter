@@ -1,0 +1,406 @@
+{
+  "id": "mrt4crwxhnn7q",
+  "name": "Lat Valley 31 Jul",
+  "place": "",
+  "startDate": "2026-07-31",
+  "endDate": "2026-08-02",
+  "baseCurrency": "VND",
+  "currencies": [],
+  "participants": [
+    {
+      "id": "mrt4donqq4db2",
+      "name": "Khoa"
+    },
+    {
+      "id": "mrt4dqvu9t402",
+      "name": "Sáng"
+    },
+    {
+      "id": "mrt4mzzvli7oe",
+      "name": "Khánh"
+    },
+    {
+      "id": "ms67hysj3ea9j",
+      "name": "Quốc"
+    },
+    {
+      "id": "ms67i438t93d3",
+      "name": "Ba Quốc"
+    },
+    {
+      "id": "ms67ib04qbjxi",
+      "name": "Mẹ Quốc"
+    }
+  ],
+  "contributions": [],
+  "expenses": [
+    {
+      "id": "mrt4hr4i1m530",
+      "desc": "Room deposit",
+      "category": "Lodging",
+      "payerId": "mrt4donqq4db2",
+      "amount": 2720000,
+      "currency": "VND",
+      "ts": "2026-07-20T11:09:59.058Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe",
+          "ms67hysj3ea9j",
+          "ms67i438t93d3",
+          "ms67ib04qbjxi"
+        ],
+        "weights": {
+          "mrt4donqq4db2": "2",
+          "mrt4mzzvli7oe": "1",
+          "ms67i438t93d3": "",
+          "ms67ib04qbjxi": "",
+          "ms67hysj3ea9j": "3",
+          "mrt4dqvu9t402": "0"
+        },
+        "exact": {
+          "mrt4donqq4db2": "2",
+          "mrt4dqvu9t402": "1"
+        }
+      }
+    },
+    {
+      "id": "ms88lbdn3eevp",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 86047,
+      "currency": "VND",
+      "ts": "2026-07-31T01:01:16.380Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms88s5oqgmwgf",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 38480,
+      "currency": "VND",
+      "ts": "2026-07-31T01:06:35.594Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms892awsiir5s",
+      "desc": "Gas",
+      "category": "Fuel",
+      "payerId": "mrt4mzzvli7oe",
+      "amount": 700000,
+      "currency": "VND",
+      "ts": "2026-07-31T01:14:28.924Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8d5qnk19w26",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 140586,
+      "currency": "VND",
+      "ts": "2026-07-31T03:09:07.760Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8gu68ldneus",
+      "desc": "Water",
+      "category": "Drinks",
+      "payerId": "mrt4dqvu9t402",
+      "amount": 63000,
+      "currency": "VND",
+      "ts": "2026-07-31T04:52:06.550Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8htbmfsfo49",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 29000,
+      "currency": "VND",
+      "ts": "2026-07-31T05:19:26.487Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8kpuf0jajqz",
+      "desc": "Lunch Hoa Thông",
+      "category": "Food",
+      "payerId": "mrt4donqq4db2",
+      "amount": 662000,
+      "currency": "VND",
+      "ts": "2026-07-31T06:40:43.068Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8kq562d4qaf",
+      "desc": "Rượu mơ",
+      "category": "Drinks",
+      "payerId": "mrt4donqq4db2",
+      "amount": 485000,
+      "currency": "VND",
+      "ts": "2026-07-31T06:40:57.002Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe",
+          "ms67hysj3ea9j",
+          "ms67i438t93d3",
+          "ms67ib04qbjxi"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8mrvq0vwea4",
+      "desc": "Tea at farm",
+      "category": "Drinks",
+      "payerId": "mrt4donqq4db2",
+      "amount": 60000,
+      "currency": "VND",
+      "ts": "2026-07-31T07:38:17.304Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8q5v532nwgy",
+      "desc": "Room",
+      "category": "Lodging",
+      "payerId": "mrt4donqq4db2",
+      "amount": 7200000,
+      "currency": "VND",
+      "ts": "2026-07-31T09:13:08.583Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe",
+          "ms67hysj3ea9j",
+          "ms67i438t93d3",
+          "ms67ib04qbjxi"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "ms8y16yrh2z74",
+      "desc": "Dinner Lát",
+      "category": "Food",
+      "payerId": "mrt4donqq4db2",
+      "amount": 1610000,
+      "currency": "VND",
+      "ts": "2026-07-31T12:53:27.555Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe",
+          "ms67hysj3ea9j",
+          "ms67i438t93d3",
+          "ms67ib04qbjxi"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "msb5ayp8vl700",
+      "desc": "Meals 2 Aug Lát",
+      "category": "Food",
+      "payerId": "ms67hysj3ea9j",
+      "amount": 2640000,
+      "currency": "VND",
+      "ts": "2026-08-02T01:52:33.068Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe",
+          "ms67hysj3ea9j",
+          "ms67i438t93d3",
+          "ms67ib04qbjxi"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "msb7g42m4lqyq",
+      "desc": "Gas",
+      "category": "Fuel",
+      "payerId": "mrt4mzzvli7oe",
+      "amount": 500000,
+      "currency": "VND",
+      "ts": "2026-08-02T02:52:32.542Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "msb7o99ezjnq6",
+      "desc": "Xiu mai",
+      "category": "Food",
+      "payerId": "mrt4donqq4db2",
+      "amount": 198000,
+      "currency": "VND",
+      "ts": "2026-08-02T02:58:52.514Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "msb8pyk1m0a8j",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 29000,
+      "currency": "VND",
+      "ts": "2026-08-02T03:28:11.569Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "msbi3sfsug598",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 179066,
+      "currency": "VND",
+      "ts": "2026-08-02T07:50:53.368Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "msbpbp697scxc",
+      "desc": "Toll",
+      "category": "Transport",
+      "payerId": "mrt4donqq4db2",
+      "amount": 86047,
+      "currency": "VND",
+      "ts": "2026-08-02T11:12:59.697Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mrt4donqq4db2",
+          "mrt4dqvu9t402",
+          "mrt4mzzvli7oe"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    }
+  ],
+  "createdAt": 1784545566802
+}
