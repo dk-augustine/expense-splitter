@@ -1204,7 +1204,7 @@ function buildExport(trip,E){
   if(on.has("fx")&&(trip.currencies||[]).length){s+=`\n💱 RATES (1 unit in ${c}):\n`;
     trip.currencies.forEach(x=>s+=`• ${x.code} = ${fmt(+x.rate,c)}\n`);
     s+=`Updated ${trip.ratesUpdatedAt||"manually"}\n`}
-  s+=`\nMade with TripSplit`;
+  s+=`\nMade with TripSplit with love by Augustine`;
   return s;
 }
 async function expShare(){
