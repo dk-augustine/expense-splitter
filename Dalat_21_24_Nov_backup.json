@@ -1,0 +1,405 @@
+{
+  "id": "mvryzyf4mpvxm",
+  "name": "Dalat 21-24 Nov",
+  "place": "Dalat",
+  "startDate": "2026-11-21",
+  "endDate": "2026-11-24",
+  "baseCurrency": "VND",
+  "currencies": [],
+  "participants": [
+    {
+      "id": "mvrz0i50vd0w5",
+      "name": "Khoa"
+    },
+    {
+      "id": "mvrz0l49rtpsu",
+      "name": "Khánh"
+    },
+    {
+      "id": "mvrz0nbf8bb0m",
+      "name": "Quốc"
+    },
+    {
+      "id": "mvrz0q6s1u0bj",
+      "name": "Linh"
+    },
+    {
+      "id": "mvrz0s9s9z33g",
+      "name": "Ba Quốc"
+    },
+    {
+      "id": "mvrz0vmwhk9z4",
+      "name": "Mẹ Quốc"
+    },
+    {
+      "id": "mvrz1093cgwr7",
+      "name": "Sáng"
+    }
+  ],
+  "contributions": [],
+  "expenses": [
+    {
+      "id": "mvrz1bk2h4l38",
+      "desc": "Lat 21/11",
+      "category": "Hotel",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 5810000,
+      "currency": "VND",
+      "ts": "2026-10-28T10:28:17.474Z",
+      "split": {
+        "method": "exact",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {
+          "mvrz0l49rtpsu": "500000",
+          "mvrz0i50vd0w5": "885000",
+          "mvrz0nbf8bb0m": "885000",
+          "mvrz0q6s1u0bj": "885000",
+          "mvrz0s9s9z33g": "885000",
+          "mvrz0vmwhk9z4": "885000",
+          "mvrz1093cgwr7": "885000"
+        }
+      }
+    },
+    {
+      "id": "mvrz2aq909ysh",
+      "desc": "Villa 22/11",
+      "category": "Hotel",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 3350000,
+      "currency": "VND",
+      "ts": "2026-10-28T10:29:03.057Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mvrz2sdiraly2",
+      "desc": "Villa 23/11",
+      "category": "Hotel",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 2850000,
+      "currency": "VND",
+      "ts": "2026-10-28T10:29:25.926Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwq4m9ptncxcm",
+      "desc": "VETC",
+      "category": "Parking / Toll",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 294113,
+      "currency": "VND",
+      "ts": "2026-11-21T08:08:42.929Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwq4oqiy536jz",
+      "desc": "Fuel",
+      "category": "Fuel",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 500000,
+      "currency": "VND",
+      "ts": "2026-11-21T08:10:38.027Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwqbhfirwt0pu",
+      "desc": "Dinner 2111",
+      "category": "Restaurant",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 1705000,
+      "currency": "VND",
+      "ts": "2026-11-21T11:20:54.483Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwrgd7x8r9utm",
+      "desc": "Villa 22/11",
+      "category": "Hotel",
+      "payerId": "mvrz0l49rtpsu",
+      "amount": 3350000,
+      "currency": "VND",
+      "ts": "2026-11-22T06:25:22.268Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwrge5agqe21c",
+      "desc": "Villa 23/11",
+      "category": "Hotel",
+      "payerId": "mvrz0l49rtpsu",
+      "amount": 2850000,
+      "currency": "VND",
+      "ts": "2026-11-22T06:26:05.512Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwrrlhz8tjt1r",
+      "desc": "Grill",
+      "category": "Restaurant",
+      "payerId": "mvrz0nbf8bb0m",
+      "amount": 1448000,
+      "currency": "VND",
+      "ts": "2026-11-22T11:39:44.324Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwrsgv8tr141r",
+      "desc": "Kem bơ",
+      "category": "Restaurant",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 404500,
+      "currency": "VND",
+      "ts": "2026-11-22T12:04:07.853Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwu03k72y6j3t",
+      "desc": "Bún bò",
+      "category": "Restaurant",
+      "payerId": "mvrz0nbf8bb0m",
+      "amount": 510000,
+      "currency": "VND",
+      "ts": "2026-11-24T01:13:16.287Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwu05cy611058",
+      "desc": "Đồ ăn trong nhà",
+      "category": "Restaurant",
+      "payerId": "mvrz0l49rtpsu",
+      "amount": 122000,
+      "currency": "VND",
+      "ts": "2026-11-24T01:14:40.207Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwu06wokoytk6",
+      "desc": "Mì quảng",
+      "category": "Restaurant",
+      "payerId": "mvrz0nbf8bb0m",
+      "amount": 410000,
+      "currency": "VND",
+      "ts": "2026-11-24T01:15:52.437Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz0nbf8bb0m",
+          "mvrz0q6s1u0bj",
+          "mvrz0s9s9z33g",
+          "mvrz0vmwhk9z4",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwu07a7zc1dgw",
+      "desc": "Fuel",
+      "category": "Fuel",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 600000,
+      "currency": "VND",
+      "ts": "2026-11-24T01:16:09.983Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz1093cgwr7",
+          "mvrz0l49rtpsu"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwu1f7icg0os4",
+      "desc": "Xíu mại",
+      "category": "Restaurant",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 228000,
+      "currency": "VND",
+      "ts": "2026-11-24T01:50:19.332Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz1093cgwr7",
+          "mvrz0l49rtpsu"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    },
+    {
+      "id": "mwuiee1mp5qeh",
+      "desc": "VETC",
+      "category": "Parking / Toll",
+      "payerId": "mvrz0i50vd0w5",
+      "amount": 294113,
+      "currency": "VND",
+      "ts": "2026-11-24T09:45:34.618Z",
+      "split": {
+        "method": "equal",
+        "among": [
+          "mvrz0i50vd0w5",
+          "mvrz0l49rtpsu",
+          "mvrz1093cgwr7"
+        ],
+        "weights": {},
+        "exact": {}
+      }
+    }
+  ],
+  "presets": [],
+  "defaults": {
+    "payerId": "mvrz0i50vd0w5",
+    "currency": "VND",
+    "category": "Parking / Toll"
+  },
+  "createdAt": 1793183233792
+}

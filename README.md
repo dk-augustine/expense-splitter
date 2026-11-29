@@ -1,68 +1,73 @@
-# TripSplit — Trip Expense Accounting (PWA) — v03
+# TripSplit — Trip Expense Accounting (PWA) — v04
 
-A local-first web app for tracking trip expenses and settling up. It installs to the iOS
-Home Screen, runs offline, and stores every trip **on the device** — no server, no login.
-Deploys as-is to GitHub Pages.
+A local-first web app for tracking trip expenses and settling up. Installs to the iOS Home
+Screen, runs offline, stores every trip **on the device**. Deploys as-is to GitHub Pages.
 
-## What's new in v03
-- **Saved splits (ratio presets)** — name a split rule once (e.g. "Khoa covers Khánh") and
-  apply it with one tap on any new expense.
-- **Apply a split to many entries at once** — pick the ratio, then filter entries by **day**,
-  **time of day** (morning / afternoon / evening), **category**, or **payer**, tick the ones
-  you want, and apply in a single action. Reached from the Expenses tab → **⚖︎ Apply split…**
-- **Minimal settlement, guaranteed** — the old greedy method was replaced with an exact
-  algorithm (bitmask partition into zero-sum groups, integer-minor-unit math). The report
-  states when the transfer count is the mathematical minimum. Verified against brute force
-  on ~3,000 random cases: 0 failures, and it beats plain greedy in ~21% of them.
-- **Live exchange rates** — **↻ Update rates** in Trip Details fetches current rates for your
-  trip currencies (no API key; covers VND and all major currencies), stamped with the date
-  and cached for offline use. Falls back to your manual rates when offline.
-- **Faster currency entry** — tap-to-switch currency chips and a live "≈ base currency"
-  preview as you type, instead of a dropdown.
-- **32 travel categories** grouped by type (flights, train, bus, taxi, ferry, motorbike, fuel,
-  parking/tolls, homestay, street food, cafe, bar, tours, spa, visa/insurance, SIM, laundry,
-  tips, FX fees, souvenirs, and more). Entries made in older versions still display correctly.
-- **Road conveniences** — duplicate any entry (⧉) for recurring costs, the app remembers your
-  last payer / currency / category, entries are grouped by day with daily subtotals, and a
-  running "who owes what" strip sits at the top of the Expenses tab.
+## What's new in v04
+- **New trip from a past trip** — tap ＋ New Trip and choose a previous trip to copy its
+  people, families/groups, currencies & rates, saved splits and base currency. Expenses and
+  fund contributions are not copied.
+- **Families / groups** — group people into a family with one representative. In the Report,
+  a **Settlement method** switch offers three modes:
+  - *Fewest overall* — the exact minimum number of transfers between individuals.
+  - *By family* — only reps move money with outsiders, so external transfers drop sharply
+    (test case: 4 transfers → 2). What each member owes their own rep is listed separately as
+    information, and can be toggled off.
+  - *Via person* — force everything through one person (1st priority) and optionally a second.
+    Where possible the app splits the group between the two so no hub-to-hub transfer is
+    needed; otherwise it adds exactly one.
+- **Expenses list shows who shares** — each entry now carries a "for …" tag (everyone, or the
+  named sharers) beside the payer and the split type.
+- **Expense editing**
+  - *Paid by* is a compact dropdown again.
+  - *Calculator* — a 🧮 keypad popup next to Amount with + − × ÷, backspace, and **Use**.
+  - *Exact split auto-balance* — type a figure for one person and the remainder is divided
+    equally among everyone you haven't typed; type a second and it re-divides among the rest.
+    Auto values show in grey italics; ↺ releases a person back to auto.
+- **Report categories** — now grouped into big categories (Food & drink, Stay, Transport,
+  Activities, Shopping, Other) with a % share and a bar; tap one to expand the sub-category
+  detail with its own percentages.
+- **Export screen with preview** — choose the format (text / CSV / JSON) and tick exactly which
+  sections to include: trip header, settlement, net balances, **full cost accounting per person
+  (paid, fund in, fund used, share, net)**, category summary, category detail, every expense
+  entry, common fund detail, exchange rates. A live preview shows what will be sent before you
+  Share, Copy, or save to a File.
 
-## Core features
-- **Trips**: name, place, dates, base currency; multiple trips archived on-device.
-- **People & common fund**: who pre-paid into the shared kitty; expenses can be paid
-  "from Common Fund", and **unused fund is auto-returned** to contributors at settlement.
-- **Expenses**: payer (person or fund), amount + currency, category, automatic timestamp,
-  and a split method — **Equal**, **Ratio** (A=2, B=0, C=1), or **Exact**.
-- **Report**: total, category breakdown, net per person, exchange rates used, and
-  **who pays whom in the fewest possible transfers**. Share via the iOS share sheet, export
-  **CSV/Excel**, or save a **JSON backup**.
+## Carried over from v03
+Exact minimal-transfer settlement, live FX rate update, 32 travel categories, saved split
+presets, bulk "apply split to many entries" (by day / time of day / category / payer),
+duplicate entry, day grouping with subtotals, remembered defaults.
 
 ## How data is saved / archived
-No back-end. Data lives in `localStorage` on the phone, so it works offline during the trip
-and past trips stay archived on the device. To move a trip to another phone or keep a
-permanent copy: **Report → Backup** saves a `.json` file; **Import** on the home screen
+No back-end. Data lives in `localStorage` on the phone — works offline, past trips stay on the
+device. **Report → Export → JSON** saves a complete backup file; **Import** on the home screen
 restores it. Installing to the Home Screen makes iOS far less likely to evict stored data.
+
+### Why trip data is not hosted on GitHub
+GitHub Pages serves static files publicly — anything committed to the `dk-augustine.github.io`
+repo would be readable by anyone with the URL, which is wrong for personal spending records.
+Syncing to a *private* repo is technically possible (GitHub API + a fine-grained token stored
+on the phone), and can be added later, but it means managing a token and accepting that a
+leaked token exposes the data. For now the app stays local-first with manual JSON backup —
+you can keep those backup files anywhere you like, including a private repo or OneDrive.
 
 ## Deploy to GitHub Pages (dk-augustine.github.io)
 This folder is the deployable app (`index.html`, `manifest.json`, `sw.js`, `icons/`).
 
-**Option A — project site** (`https://dk-augustine.github.io/tripsplit/`)
-1. Create a repo named e.g. `tripsplit`.
-2. Upload the contents of this folder to the repo root.
-3. **Settings → Pages → Source: Deploy from a branch**, branch `main`, folder `/ (root)`, Save.
-4. Open the published URL on iPhone in Safari → Share → **Add to Home Screen**.
+1. Create a repo (e.g. `tripsplit`) and upload the contents of this folder to its root.
+2. **Settings → Pages → Source: Deploy from a branch**, branch `main`, folder `/ (root)`, Save.
+3. Open the published URL on iPhone in Safari → Share → **Add to Home Screen**.
 
-**Option B — main user site** — put the files in the root of the `dk-augustine.github.io` repo.
-
-The service worker caches the app for offline use and never caches the live rate API. When you
-change files, bump `CACHE` in `sw.js` (e.g. `tripsplit-v04`) so phones pick up the update.
+Or put the files at the root of the `dk-augustine.github.io` repo for the main site.
+The service worker caches the app offline and never caches the live rate API. When you change
+files, bump `CACHE` in `sw.js` (e.g. `tripsplit-v05`) so phones pick up the update.
 
 ## Notes & limits
-- Single-device by design. Live multi-person editing would need a shared backend
-  (Firebase/Supabase); the front-end could still live on GitHub Pages.
+- Single-device by design; live multi-person editing would need a shared backend.
 - Common-fund contributions are entered in the base currency.
-- Rate source: the free `@fawazahmed0/currency-api` (jsDelivr CDN, with a mirror fallback).
-- The exact settlement solver runs for up to 15 people with a non-zero balance; beyond that it
-  falls back to greedy, and the report simply omits the "minimum" claim.
+- Rate source: free `@fawazahmed0/currency-api` (jsDelivr CDN, with a mirror fallback).
+- The exact settlement solver runs for up to 15 units with a non-zero balance, then falls back
+  to greedy and omits the "minimum" claim.
 
 ---
-Built for Augustine • v03 • 2026-07-06
+Built for Augustine • v04 • 2026-07-06
